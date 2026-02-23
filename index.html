@@ -1,0 +1,1009 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Fashion ERP · Premium Retail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<link rel="stylesheet" href="frontend/css/main.css">
+<style>
+  .simple-dashboard {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 14px;
+    padding: 18px 20px;
+    background: linear-gradient(120deg, #f8fbff 0%, #edf3ff 100%);
+    border-bottom: 1px solid var(--border-2);
+  }
+  .simple-dashboard-main h2 {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.2;
+    letter-spacing: -0.4px;
+    margin-bottom: 4px;
+  }
+  .simple-dashboard-main p {
+    font-size: 13px;
+    color: var(--steel);
+  }
+  .simple-actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .simple-chip-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    align-content: center;
+  }
+  .simple-chip {
+    background: #fff;
+    border: 1px solid var(--border-2);
+    border-radius: 10px;
+    padding: 9px 10px;
+  }
+  .simple-chip-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .simple-chip-value {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .billing-tools {
+    margin-bottom: 12px;
+    padding: 10px;
+    background: #f8fafc;
+    border: 1px solid var(--border-2);
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 860px) {
+    .simple-dashboard {
+      grid-template-columns: 1fr;
+    }
+    .simple-chip-grid,
+    .billing-tools {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ LOGIN ═══════════ -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">Elite<span>Fashion</span></div>
+    <p class="login-sub">Premium Retail Management System</p>
+    <label class="form-label">Username</label>
+    <input class="form-input" type="text" id="username" value="admin" placeholder="admin">
+    <label class="form-label">Password</label>
+    <input class="form-input" type="password" id="password" value="admin123" placeholder="••••••••">
+    <button class="login-btn" onclick="login()"><i class="fas fa-sign-in-alt"></i> Login to Dashboard</button>
+    <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:18px;">demo: admin / admin123</p>
+  </div>
+</div>
+
+<!-- ═══════════ MAIN APP ═══════════ -->
+<div id="mainApp">
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar no-print">
+    <div class="sb-top">
+      <div class="sb-logo">
+        <div class="sb-logo-icon" id="sidebarLogoIcon"><i class="fas fa-tshirt" style="color:#fff"></i></div>
+        <img id="sidebarLogoImg" alt="Store Logo" style="display:none;width:38px;height:38px;border-radius:10px;object-fit:cover;border:1px solid rgba(255,255,255,.25)">
+        <div class="sb-logo-text" id="sidebarStoreName">Elite<span>Fashion</span></div>
+      </div>
+      <div class="sb-store">
+        <p><i class="fas fa-store"></i> <span id="sidebarStoreLine">Main Store · Mumbai</span></p>
+        <p><i class="fas fa-clock"></i> <span>10:00 – 22:00</span></p>
+        <p><i class="fas fa-phone"></i> <span id="sidebarStorePhone">+91 98765 43210</span></p>
+        <p><i class="fas fa-user-tie"></i> <span>Admin: John Doe</span></p>
+      </div>
+    </div>
+
+    <div class="nav-wrap">
+      <div class="nav-label">Main</div>
+      <div class="nav-item active" onclick="showSection('dashboard',this)">
+        <i class="fas fa-chart-pie"></i><span>Dashboard</span>
+      </div>
+      <div class="nav-item" onclick="showSection('billing',this)">
+        <i class="fas fa-receipt"></i><span>Billing</span>
+        <span class="nav-badge" id="activeBills">0</span>
+      </div>
+      <div class="nav-item" onclick="showSection('inventory',this)">
+        <i class="fas fa-boxes"></i><span>Inventory</span>
+      </div>
+      <div class="nav-item" onclick="showSection('returns',this)">
+        <i class="fas fa-undo-alt"></i><span>Returns</span>
+      </div>
+      <div class="nav-sep"></div>
+      <div class="nav-label">CRM</div>
+      <div class="nav-item" onclick="showSection('customers',this)">
+        <i class="fas fa-users"></i><span>Customers</span>
+      </div>
+      <div class="nav-item" onclick="showSection('vendors',this)">
+        <i class="fas fa-truck"></i><span>Vendors</span>
+      </div>
+      <div class="nav-sep"></div>
+      <div class="nav-label">Insights</div>
+      <div class="nav-item" onclick="showSection('reports',this)">
+        <i class="fas fa-chart-line"></i><span>Reports</span>
+      </div>
+      <div class="nav-item" onclick="showSection('settings',this)">
+        <i class="fas fa-cog"></i><span>Settings</span>
+      </div>
+    </div>
+
+    <div class="sb-user">
+      <div class="sb-user-row">
+        <div class="sb-avatar">A</div>
+        <div>
+          <div class="sb-user-name">Admin User</div>
+          <div class="sb-user-role">Administrator</div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="topbar no-print">
+      <div class="page-title">
+        <i class="fas fa-chart-pie" id="pageIcon"></i>
+        <span id="pageTitle">Dashboard</span>
+      </div>
+      <div class="tb-right">
+        <div class="search-wrap">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search products, customers…" id="globalSearch">
+        </div>
+        <div class="tb-icon-btn" onclick="showNotifications()">
+          <i class="fas fa-bell"></i>
+          <span class="tb-badge" id="notifBadge">3</span>
+        </div>
+        <div class="tb-icon-btn" onclick="refreshSection()">
+          <i class="fas fa-sync-alt"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="content" id="contentArea">
+
+      <!-- ═══ DASHBOARD ═══ -->
+      <div id="dashboardSection" class="section active">
+        <div class="card" style="overflow:hidden">
+          <div class="simple-dashboard">
+            <div class="simple-dashboard-main">
+              <h2 id="dashboardStoreName">Elite Fashion Boutique</h2>
+              <p id="dashboardStoreContact">Contact: +91 98765 43210</p>
+              <div class="simple-actions no-print">
+                <button class="btn btn-primary btn-sm" onclick="showSection('billing',null)"><i class="fas fa-receipt"></i> Billing</button>
+                <button class="btn btn-outline btn-sm" onclick="showSection('inventory',null)"><i class="fas fa-boxes"></i> Inventory</button>
+                <button class="btn btn-outline btn-sm" onclick="showSection('reports',null)"><i class="fas fa-chart-line"></i> Reports</button>
+              </div>
+            </div>
+            <div class="simple-chip-grid">
+              <div class="simple-chip">
+                <div class="simple-chip-label">Active Bills</div>
+                <div class="simple-chip-value" id="activeBillsTop">0</div>
+              </div>
+              <div class="simple-chip">
+                <div class="simple-chip-label">Shift</div>
+                <div class="simple-chip-value">Admin</div>
+              </div>
+              <div class="simple-chip">
+                <div class="simple-chip-label">Store Hours</div>
+                <div class="simple-chip-value">10:00 - 22:00</div>
+              </div>
+              <div class="simple-chip">
+                <div class="simple-chip-label">Bill Tracking</div>
+                <div class="simple-chip-value">QR Enabled</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card" onclick="showSection('reports',null)">
+            <div class="stat-icon" style="background:#e8f0fe"><i class="fas fa-rupee-sign" style="color:var(--primary)"></i></div>
+            <div class="stat-label">Today's Sales</div>
+            <div class="stat-val" id="todaySales">₹45,890</div>
+            <div class="stat-trend"><span class="trend-up"><i class="fas fa-arrow-up"></i> 15%</span> vs yesterday</div>
+          </div>
+          <div class="stat-card" onclick="showSection('reports',null)">
+            <div class="stat-icon" style="background:#e6f9f2"><i class="fas fa-shopping-cart" style="color:var(--success)"></i></div>
+            <div class="stat-label">Total Orders</div>
+            <div class="stat-val" id="totalOrders">156</div>
+            <div class="stat-trend"><span class="trend-up"><i class="fas fa-arrow-up"></i> 8%</span> vs last week</div>
+          </div>
+          <div class="stat-card" onclick="showSection('customers',null)">
+            <div class="stat-icon" style="background:#fff4e6"><i class="fas fa-users" style="color:var(--warning)"></i></div>
+            <div class="stat-label">Active Customers</div>
+            <div class="stat-val" id="activeCustomers">89</div>
+            <div class="stat-trend"><i class="fas fa-user-plus"></i> 12 new today</div>
+          </div>
+          <div class="stat-card" onclick="showSection('inventory',null)">
+            <div class="stat-icon" style="background:#fef2f2"><i class="fas fa-exclamation-triangle" style="color:var(--danger)"></i></div>
+            <div class="stat-label">Low Stock Items</div>
+            <div class="stat-val" id="lowStockCount">8</div>
+            <div class="stat-trend" style="color:var(--danger)"><i class="fas fa-clock"></i> Reorder needed</div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title"><i class="fas fa-history"></i> Recent Transactions</div>
+              <button class="btn btn-outline btn-sm" onclick="showSection('reports',null)">View All</button>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Invoice</th><th>Customer</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="recentTxBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title"><i class="fas fa-fire"></i> Top Products</div>
+            </div>
+            <div class="card-body" id="topProductsList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ BILLING ═══ -->
+      <div id="billingSection" class="section">
+        <div class="sec-hdr no-print">
+          <div class="card-title" style="font-size:18px"><i class="fas fa-receipt"></i> Billing Counter</div>
+          <div class="btn-grp">
+            <button class="btn btn-success" onclick="newBill()"><i class="fas fa-plus-circle"></i> New Bill</button>
+          </div>
+        </div>
+
+        <div class="billing-grid no-print">
+          <!-- Products panel -->
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title"><i class="fas fa-th-large"></i> Products</div>
+              <div style="display:flex;gap:8px">
+                <input class="finput" type="text" id="productSearch" placeholder="Search…" style="width:140px;padding:8px 12px" onkeyup="filterProducts()">
+                <button class="btn btn-outline btn-sm" onclick="openQrScanModal()" title="Scan Product QR">
+                  <i class="fas fa-camera"></i>
+                </button>
+                <button class="btn btn-success btn-sm" onclick="openAddProductModal()" title="Add Product">
+                  <i class="fas fa-plus"></i>
+                </button>
+              </div>
+            </div>
+            <div class="card-body" style="padding-top:14px">
+              <div style="display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:10px">
+                <div class="fgrp" style="margin-bottom:0">
+                  <label>Bill Date & Time</label>
+                  <input class="finput" type="datetime-local" id="billingDateTime" oninput="updateBillingMeta()">
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+                <div class="fgrp" style="margin-bottom:0">
+                  <label>Customer Name</label>
+                  <input class="finput" type="text" id="billingCustomerName" placeholder="Walk-in Customer" oninput="updateBillingCustomerDetails()">
+                </div>
+                <div class="fgrp" style="margin-bottom:0">
+                  <label>Mobile Number</label>
+                  <input class="finput" type="tel" id="billingCustomerPhone" placeholder="10-digit mobile" oninput="updateBillingCustomerDetails()">
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+                <div class="fgrp" style="margin-bottom:0">
+                  <label>Cashier / Sales Person</label>
+                  <input class="finput" type="text" id="billingSalesPerson" placeholder="Admin User" oninput="updateBillingMeta()">
+                </div>
+                <div class="fgrp" style="margin-bottom:0">
+                  <label>Payment Reference</label>
+                  <input class="finput" type="text" id="billPaymentRef" placeholder="UPI Ref / Card Txn ID" oninput="updateBillingMeta()">
+                </div>
+              </div>
+              <div class="fgrp" style="margin-bottom:10px">
+                <label>Billing Notes</label>
+                <textarea class="ftextarea" id="billingNotes" rows="2" placeholder="Optional notes for this bill" oninput="updateBillingMeta()"></textarea>
+              </div>
+              <div class="product-grid" id="productGrid"></div>
+            </div>
+          </div>
+
+          <!-- Bill panel -->
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title"><i class="fas fa-shopping-cart"></i> Current Bill</div>
+              <span class="badge badge-info" id="billNumber">INV-001</span>
+            </div>
+            <div class="card-body">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:8px 10px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px">
+                <span style="font-size:12px;color:var(--muted)">Tracking Code</span>
+                <span id="billTrackingCodeDisplay" style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink)">RTX-INV001</span>
+              </div>
+              <div style="display:flex;justify-content:center;align-items:center;margin-bottom:10px;padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:8px">
+                <div id="billTrackingQrInline"></div>
+              </div>
+              <div class="bill-items-scroll" id="billItems">
+                <div class="empty-state"><i class="fas fa-shopping-bag"></i><p>No items — tap a product to add</p></div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+                <div class="fgrp" style="margin-bottom:0">
+                  <label>GST (%)</label>
+                  <input class="finput" type="number" id="billGstRate" min="0" step="0.1" value="5" oninput="updateBillCharges()">
+                </div>
+                <div class="fgrp" style="margin-bottom:0">
+                  <label>Discount (%)</label>
+                  <input class="finput" type="number" id="billDiscountRate" min="0" step="0.1" value="0" oninput="updateBillCharges()">
+                </div>
+              </div>
+
+              <div class="totals-box">
+                <div class="total-row"><span>Subtotal</span><span id="subtotal">₹0.00</span></div>
+                <div class="total-row"><span id="discountLabel">Discount (0%)</span><span id="discountAmount">-₹0.00</span></div>
+                <div class="total-row"><span id="cgstLabel">CGST (2.5%)</span><span id="cgst">₹0.00</span></div>
+                <div class="total-row"><span id="sgstLabel">SGST (2.5%)</span><span id="sgst">₹0.00</span></div>
+                <div class="grand-row"><span>Total</span><span id="grandTotal">₹0.00</span></div>
+              </div>
+
+              <div class="pay-methods">
+                <div class="pay-btn pay-cash" onclick="selectPay(this,'cash')"><i class="fas fa-money-bill-wave"></i><span>Cash</span></div>
+                <div class="pay-btn pay-upi"  onclick="selectPay(this,'upi')"><i class="fas fa-mobile-alt"></i><span>UPI</span></div>
+                <div class="pay-btn pay-card" onclick="selectPay(this,'card')"><i class="fas fa-credit-card"></i><span>Card</span></div>
+                <div class="pay-btn pay-split" onclick="selectPay(this,'split')"><i class="fas fa-cut"></i><span>Split</span></div>
+              </div>
+
+              <div class="billing-tools">
+                <div class="fgrp" style="margin:0">
+                  <label>Paper Size</label>
+                  <select class="fselect" id="printPaperSize">
+                    <option value="receipt">Receipt (80mm)</option>
+                    <option value="A5">A5</option>
+                    <option value="A4">A4</option>
+                    <option value="A3">A3</option>
+                  </select>
+                </div>
+                <div class="fgrp" style="margin:0">
+                  <label>Share Bill</label>
+                  <button class="btn btn-outline" style="width:100%" onclick="shareBillWhatsApp()"><i class="fab fa-whatsapp"></i> WhatsApp Web</button>
+                </div>
+              </div>
+
+              <div class="bill-actions">
+                <button class="btn btn-outline" onclick="printBill()"><i class="fas fa-print"></i> Print</button>
+                <button class="btn btn-outline" onclick="openBillTrackingQR()"><i class="fas fa-qrcode"></i> Bill QR</button>
+              </div>
+              <button class="btn btn-success btn-lg" style="width:100%" onclick="completeSale()">
+                <i class="fas fa-check-circle"></i> Complete Sale
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRINT RECEIPT (hidden, shown on print) -->
+        <div id="billReceipt">
+          <div id="receiptContent"></div>
+        </div>
+      </div>
+
+      <!-- ═══ INVENTORY ═══ -->
+      <div id="inventorySection" class="section">
+        <div class="sec-hdr">
+          <div class="card-title" style="font-size:18px"><i class="fas fa-boxes"></i> Inventory</div>
+          <div class="btn-grp">
+            <button class="btn btn-success" onclick="openAddProductModal()"><i class="fas fa-plus-circle"></i> Add Product</button>
+            <button class="btn btn-outline" onclick="exportInventory()"><i class="fas fa-download"></i> Export</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div class="inv-filters" style="flex:1">
+              <input class="finput" id="invSearch" placeholder="Search products…" onkeyup="filterInventory()">
+              <select class="fselect" id="catFilter" onchange="filterInventory()">
+                <option value="">All Categories</option>
+                <option value="Men">Men's Wear</option>
+                <option value="Women">Women's Wear</option>
+                <option value="Kids">Kids' Wear</option>
+              </select>
+              <select class="fselect" id="stkFilter" onchange="filterInventory()">
+                <option value="">All Stock</option>
+                <option value="in">In Stock</option>
+                <option value="low">Low Stock</option>
+                <option value="out">Out of Stock</option>
+              </select>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr><th>QR</th><th>SKU</th><th>Product</th><th>Category</th><th>Size</th><th>Stock</th><th>Price</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody id="inventoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ RETURNS ═══ -->
+      <div id="returnsSection" class="section">
+        <div class="sec-hdr">
+          <div class="card-title" style="font-size:18px"><i class="fas fa-undo-alt"></i> Returns & Exchange</div>
+          <div class="btn-grp">
+            <button class="btn btn-success" onclick="createReturn()"><i class="fas fa-plus-circle"></i> Create Return</button>
+            <button class="btn btn-outline" onclick="createExchange()"><i class="fas fa-exchange-alt"></i> Create Exchange</button>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-head"><div class="card-title"><i class="fas fa-qrcode"></i> Track By Bill QR / Code</div></div>
+          <div class="card-body" style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end">
+            <div class="fgrp" style="margin-bottom:0">
+              <label>Tracking Code or Invoice</label>
+              <input class="finput" id="returnTrackCode" placeholder="Example: RTX-INV20261234 or INV-2026-1234">
+            </div>
+            <button class="btn btn-primary" onclick="trackReturnByQR()"><i class="fas fa-search"></i> Track</button>
+          </div>
+          <div class="card-body" id="returnTrackResult" style="padding-top:0;color:var(--steel)">
+            Track a bill code to display return status here.
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-head"><div class="card-title"><i class="fas fa-clipboard-list"></i> Return Status Table</div></div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr><th>Return ID</th><th>Invoice</th><th>Tracking Code</th><th>Customer</th><th>Amount</th><th>Reason</th><th>Return Status</th><th>Refund Status</th><th>Action</th></tr>
+              </thead>
+              <tbody id="returnsTrackBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:16px">
+          <div class="card">
+            <div class="card-head"><div class="card-title"><i class="fas fa-file-invoice"></i> Returns Header</div></div>
+            <div class="card-body">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div class="fgrp"><label>Return ID</label><input class="finput" value="RET-2026-0001" readonly></div>
+                <div class="fgrp"><label>Return Date</label><input class="finput" type="datetime-local"></div>
+                <div class="fgrp"><label>Original Order ID</label><input class="finput" placeholder="ORD-2026-0102"></div>
+                <div class="fgrp"><label>Customer ID</label><input class="finput" placeholder="CUS-00089"></div>
+                <div class="fgrp">
+                  <label>Refund Status</label>
+                  <select class="fselect">
+                    <option>Pending</option>
+                    <option>Completed</option>
+                    <option>Rejected</option>
+                  </select>
+                </div>
+                <div class="fgrp">
+                  <label>Payment Method</label>
+                  <select class="fselect">
+                    <option>Original Card</option>
+                    <option>Store Credit</option>
+                    <option>Cash</option>
+                    <option>UPI</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fgrp"><label>Total Refund Amount</label><input class="finput" placeholder="0.00"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div class="card-title"><i class="fas fa-random"></i> Exchange Mapping</div></div>
+            <div class="card-body">
+              <div class="fgrp"><label>Exchange ID</label><input class="finput" value="EX-2026-0001" readonly></div>
+              <div class="fgrp"><label>Linked Return ID</label><input class="finput" placeholder="RET-2026-0001"></div>
+              <div class="fgrp"><label>New Order ID</label><input class="finput" placeholder="ORD-2026-0112"></div>
+              <div class="fgrp"><label>Balance Difference</label><input class="finput" placeholder="+250.00 or -250.00"></div>
+              <div class="fgrp">
+                <label>Settlement</label>
+                <select class="fselect">
+                  <option>Settled</option>
+                  <option>Customer_Owes</option>
+                  <option>Customer_Refund</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-head"><div class="card-title"><i class="fas fa-list"></i> Return Items</div></div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr><th>ReturnItemID</th><th>ProductID</th><th>Qty Returned</th><th>Unit Price</th><th>Reason</th><th>Condition</th><th>Restock Location</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>RI-0001</td>
+                  <td>PRD-101</td>
+                  <td>1</td>
+                  <td>₹1,299.00</td>
+                  <td>Wrong Size</td>
+                  <td><span class="badge badge-success">Resellable</span></td>
+                  <td>Main Store</td>
+                </tr>
+                <tr>
+                  <td>RI-0002</td>
+                  <td>PRD-233</td>
+                  <td>1</td>
+                  <td>₹899.00</td>
+                  <td>Defective</td>
+                  <td><span class="badge badge-danger">Defective</span></td>
+                  <td>QC Damage Rack</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:16px">
+          <div class="card">
+            <div class="card-head"><div class="card-title"><i class="fas fa-tags"></i> Return Reasons</div></div>
+            <div class="card-body" style="display:grid;gap:8px">
+              <input class="finput" value="Wrong Size">
+              <input class="finput" value="Defective Item">
+              <input class="finput" value="Damaged in Transit">
+              <input class="finput" value="Not as Described">
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div class="card-title"><i class="fas fa-boxes"></i> Inventory Log Entry</div></div>
+            <div class="card-body">
+              <div class="fgrp"><label>Product ID</label><input class="finput" placeholder="PRD-101"></div>
+              <div class="fgrp"><label>Quantity Change</label><input class="finput" placeholder="+1 / -1"></div>
+              <div class="fgrp"><label>Location</label><input class="finput" placeholder="MAIN_STORE / QC_DAMAGE"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div class="card-title"><i class="fas fa-wallet"></i> Store Credit</div></div>
+            <div class="card-body">
+              <div class="fgrp"><label>Credit ID</label><input class="finput" value="SC-0001" readonly></div>
+              <div class="fgrp"><label>Customer ID</label><input class="finput" placeholder="CUS-00089"></div>
+              <div class="fgrp"><label>Balance / Expiry</label><input class="finput" placeholder="₹500.00 / 2026-12-31"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-head"><div class="card-title"><i class="fas fa-folder-open"></i> Required Documents</div></div>
+          <div class="card-body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div class="fgrp"><label>RMA (PDF + Barcode)</label><input class="finput" type="file" accept=".pdf"></div>
+              <div class="fgrp"><label>Shipping Label</label><input class="finput" type="file" accept=".pdf,image/*"></div>
+              <div class="fgrp"><label>Condition Photos</label><input class="finput" type="file" accept="image/*" multiple></div>
+              <div class="fgrp"><label>Credit Memo</label><input class="finput" type="file" accept=".pdf"></div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <div class="card-body" style="padding:14px 16px">
+            <strong>Validation Rule:</strong> Each return must be linked to an original order and customer before approval.
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ CUSTOMERS ═══ -->
+      <div id="customersSection" class="section">
+        <div class="sec-hdr">
+          <div class="card-title" style="font-size:18px"><i class="fas fa-users"></i> Customers</div>
+          <button class="btn btn-success" onclick="openAddCustomerModal()"><i class="fas fa-user-plus"></i> Add Customer</button>
+        </div>
+        <div class="stats-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-users"></i></div>
+            <div class="stat-label">Total</div>
+            <div class="stat-val" id="totalCustomers">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:var(--gold-l)"><i class="fas fa-crown" style="color:var(--gold)"></i></div>
+            <div class="stat-label">Loyalty Members</div>
+            <div class="stat-val" id="loyaltyCount">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:var(--success-l)"><i class="fas fa-coins" style="color:var(--success)"></i></div>
+            <div class="stat-label">Store Credit</div>
+            <div class="stat-val" id="totalCredit">₹0</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <input class="finput" style="width:280px" id="custSearch" placeholder="Search customers…" onkeyup="searchCustomers()">
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Tier</th><th>Points</th><th>Credit</th><th>Action</th></tr></thead>
+              <tbody id="customerBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ VENDORS ═══ -->
+      <div id="vendorsSection" class="section">
+        <div class="sec-hdr">
+          <div class="card-title" style="font-size:18px"><i class="fas fa-truck"></i> Vendors</div>
+          <button class="btn btn-success" onclick="openAddVendorModal()"><i class="fas fa-plus-circle"></i> Add Vendor</button>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Contact</th><th>Phone</th><th>Payment Terms</th><th>Tax ID</th><th>Risk</th><th>Action</th></tr></thead>
+              <tbody id="vendorBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-head"><div class="card-title"><i class="fas fa-file-signature"></i> Purchase Order Creation</div></div>
+          <div class="card-body">
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px">
+              <div class="fgrp" style="margin:0">
+                <label>PO Number</label>
+                <input class="finput" id="poNumber" readonly>
+              </div>
+              <div class="fgrp" style="margin:0">
+                <label>Vendor</label>
+                <select class="fselect" id="poVendor"></select>
+              </div>
+              <div class="fgrp" style="margin:0">
+                <label>Status</label>
+                <input class="finput" id="poStatus" value="Draft" readonly>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-bottom:12px">
+              <div class="fgrp" style="margin:0">
+                <label>Department</label>
+                <select class="fselect" id="poDepartment">
+                  <option>Operations</option>
+                  <option>Retail</option>
+                  <option>Warehouse</option>
+                  <option>Admin</option>
+                </select>
+              </div>
+              <div class="fgrp" style="margin:0">
+                <label>Project</label>
+                <input class="finput" id="poProject" placeholder="Store Expansion / Seasonal Stock">
+              </div>
+              <div class="fgrp" style="margin:0">
+                <label>Budget (₹)</label>
+                <input class="finput" type="number" id="poBudget" value="50000" min="0">
+              </div>
+              <div class="fgrp" style="margin:0">
+                <label>Template</label>
+                <select class="fselect" id="poTemplate">
+                  <option value="standard">Standard Terms</option>
+                  <option value="legal">Legal + Compliance</option>
+                  <option value="urgent">Urgent Procurement</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 140px 120px 120px 120px auto;gap:8px;align-items:end;margin-bottom:10px">
+              <div class="fgrp" style="margin:0"><label>Item Description</label><input class="finput" id="poItemDesc" placeholder="Cotton Fabric Roll"></div>
+              <div class="fgrp" style="margin:0"><label>SKU</label><input class="finput" id="poItemSku" placeholder="PRD00012"></div>
+              <div class="fgrp" style="margin:0"><label>Qty</label><input class="finput" type="number" id="poItemQty" value="1" min="1"></div>
+              <div class="fgrp" style="margin:0"><label>UOM</label><input class="finput" id="poItemUom" placeholder="pcs"></div>
+              <div class="fgrp" style="margin:0"><label>Unit Price</label><input class="finput" type="number" id="poItemPrice" value="0" min="0" step="0.01"></div>
+              <button class="btn btn-primary" onclick="addPOLine()"><i class="fas fa-plus"></i> Add Line</button>
+            </div>
+
+            <div class="tbl-wrap" style="margin-bottom:12px">
+              <table>
+                <thead><tr><th>Description</th><th>SKU</th><th>Qty</th><th>UOM</th><th>Unit Price</th><th>Amount</th><th>Action</th></tr></thead>
+                <tbody id="poLineBody"></tbody>
+              </table>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:10px;margin-bottom:12px">
+              <div class="fgrp" style="margin:0"><label>Sub Total (₹)</label><input class="finput" id="poSubTotal" readonly></div>
+              <div class="fgrp" style="margin:0"><label>Discount (%)</label><input class="finput" type="number" id="poDiscountRate" value="0" min="0" step="0.1" oninput="updatePOTotals()"></div>
+              <div class="fgrp" style="margin:0"><label>Tax (%)</label><input class="finput" type="number" id="poTaxRate" value="18" min="0" step="0.1" oninput="updatePOTotals()"></div>
+              <div class="fgrp" style="margin:0"><label>Total Tax (₹)</label><input class="finput" id="poTaxAmount" readonly></div>
+              <div class="fgrp" style="margin:0"><label>Final Total (₹)</label><input class="finput" id="poGrandTotal" readonly></div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr auto auto auto;gap:10px;align-items:end">
+              <div class="fgrp" style="margin:0"><label>Requisition</label><select class="fselect" id="requisitionSelect"></select></div>
+              <button class="btn btn-outline" onclick="convertRequisitionToPO()"><i class="fas fa-random"></i> Convert Requisition</button>
+              <button class="btn btn-outline" onclick="routePOApproval()"><i class="fas fa-user-check"></i> Route Approval</button>
+              <button class="btn btn-success" onclick="savePO()"><i class="fas fa-save"></i> Save PO</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-head"><div class="card-title"><i class="fas fa-stream"></i> Purchase Order Status Tracking</div></div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>PO No</th><th>Vendor</th><th>Dept</th><th>Total</th><th>Approval</th><th>Status</th><th>Budget</th><th>Received</th><th>Action</th></tr></thead>
+              <tbody id="poTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="card">
+            <div class="card-head"><div class="card-title"><i class="fas fa-check-double"></i> Three-Way Matching</div></div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>PO</th><th>PO Total</th><th>Invoice</th><th>Received</th><th>Match</th></tr></thead>
+                <tbody id="matchTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div class="card-title"><i class="fas fa-folder-open"></i> Vendor Documents</div></div>
+            <div class="card-body">
+              <div style="display:grid;grid-template-columns:1fr 1fr 140px auto;gap:8px;align-items:end;margin-bottom:10px">
+                <div class="fgrp" style="margin:0"><label>Vendor</label><select class="fselect" id="docVendor"></select></div>
+                <div class="fgrp" style="margin:0"><label>Document</label><select class="fselect" id="docType"><option>Contract</option><option>Insurance Certificate</option><option>ISO Certification</option><option>Tax Document</option></select></div>
+                <div class="fgrp" style="margin:0"><label>Expiry</label><input class="finput" type="date" id="docExpiry"></div>
+                <button class="btn btn-primary" onclick="addVendorDocument()"><i class="fas fa-plus"></i> Add</button>
+              </div>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>Vendor</th><th>Document</th><th>Expiry</th><th>Alert</th></tr></thead>
+                  <tbody id="vendorDocBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+          <div class="card">
+            <div class="card-head"><div class="card-title"><i class="fas fa-chart-line"></i> Vendor Scorecards & Risk</div></div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Vendor</th><th>Lead Time (days)</th><th>Defect Rate</th><th>Price Accuracy</th><th>Risk</th><th>Portal</th></tr></thead>
+                <tbody id="vendorScoreBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div class="card-title"><i class="fas fa-comments"></i> Communication Log</div></div>
+            <div class="card-body">
+              <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-bottom:10px">
+                <div class="fgrp" style="margin:0">
+                  <label>Message</label>
+                  <input class="finput" id="vendorCommMsg" placeholder="Discussed revised delivery date for PO-2026-0012">
+                </div>
+                <button class="btn btn-primary" onclick="addVendorCommunication()"><i class="fas fa-plus"></i> Log</button>
+              </div>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>Time</th><th>Vendor</th><th>Message</th></tr></thead>
+                  <tbody id="vendorCommBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ REPORTS ═══ -->
+      <div id="reportsSection" class="section">
+        <div class="sec-hdr">
+          <div class="card-title" style="font-size:18px"><i class="fas fa-chart-line"></i> Reports</div>
+          <button class="btn btn-success" onclick="exportReport()"><i class="fas fa-download"></i> Export</button>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div style="display:flex;gap:12px;align-items:center">
+              <select class="fselect" id="reportType" style="width:220px">
+                <option value="sales">Sales Report</option>
+                <option value="inventory">Inventory Report</option>
+              </select>
+              <button class="btn btn-primary" onclick="generateReport()"><i class="fas fa-sync-alt"></i> Generate</button>
+            </div>
+          </div>
+          <div class="card-body" id="reportContent">
+            <div class="empty-state"><i class="fas fa-chart-bar"></i><p>Select a report type and click Generate</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ SETTINGS ═══ -->
+      <div id="settingsSection" class="section">
+        <div class="sec-hdr">
+          <div class="card-title" style="font-size:18px"><i class="fas fa-cog"></i> Settings</div>
+          <button class="btn btn-success" onclick="saveSettings()"><i class="fas fa-save"></i> Save Settings</button>
+        </div>
+        <div class="card">
+          <div class="card-head"><div class="card-title"><i class="fas fa-store"></i> Store Information</div></div>
+          <div class="card-body">
+            <div class="fgrp"><label>Store Name</label><input class="finput" id="storeName" value="Elite Fashion Boutique"></div>
+            <div class="fgrp"><label>GSTIN</label><input class="finput" id="storeGST" value="27AABCU9603R1ZM"></div>
+            <div class="fgrp"><label>Address</label><input class="finput" id="storeAddr" value="123 Fashion Street, Mumbai – 400001"></div>
+            <div class="fgrp"><label>Mobile Number</label><input class="finput" id="storeMobile" value="+91 98765 43210"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <div class="fgrp">
+                <label>Store Logo</label>
+                <input class="finput" type="file" id="storeLogoFile" accept="image/*" onchange="handleStoreAssetUpload('logo', this)">
+              </div>
+              <div class="fgrp">
+                <label>Store Banner</label>
+                <input class="finput" type="file" id="storeBannerFile" accept="image/*" onchange="handleStoreAssetUpload('banner', this)">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /app -->
+</div><!-- /mainApp -->
+
+<!-- ═══════════ MODALS ═══════════ -->
+
+<!-- Add Product -->
+<div id="addProductModal" class="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3><i class="fas fa-box"></i> Add Product</h3>
+      <div class="modal-close" onclick="closeModal('addProductModal')"><i class="fas fa-times"></i></div>
+    </div>
+    <div class="modal-body">
+      <div class="fgrp"><label>Product Name</label><input class="finput" id="productName" placeholder="e.g. Linen Shirt"></div>
+      <div class="fgrp"><label>Category</label>
+        <select class="fselect" id="productCategory">
+          <option value="Men">Men's Wear</option>
+          <option value="Women">Women's Wear</option>
+          <option value="Kids">Kids' Wear</option>
+        </select>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="fgrp"><label>Size</label><input class="finput" id="productSize" placeholder="S, M, L, XL…"></div>
+        <div class="fgrp"><label>Price (₹)</label><input class="finput" type="number" id="productPrice" placeholder="0"></div>
+      </div>
+      <div class="fgrp"><label>Initial Stock</label><input class="finput" type="number" id="productStock" placeholder="0"></div>
+      <button class="btn btn-success btn-lg" style="width:100%;margin-top:8px" onclick="addProduct()"><i class="fas fa-check"></i> Add Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Customer -->
+<div id="addCustomerModal" class="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3><i class="fas fa-user-plus"></i> Add Customer</h3>
+      <div class="modal-close" onclick="closeModal('addCustomerModal')"><i class="fas fa-times"></i></div>
+    </div>
+    <div class="modal-body">
+      <div class="fgrp"><label>Full Name</label><input class="finput" id="customerName" placeholder="e.g. Anita Sharma"></div>
+      <div class="fgrp"><label>Phone</label><input class="finput" type="tel" id="customerPhone" placeholder="10-digit mobile"></div>
+      <div class="fgrp"><label>Email</label><input class="finput" type="email" id="customerEmail" placeholder="name@email.com"></div>
+      <button class="btn btn-success btn-lg" style="width:100%;margin-top:8px" onclick="addCustomer()"><i class="fas fa-check"></i> Add Customer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Vendor -->
+<div id="addVendorModal" class="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3><i class="fas fa-truck"></i> Add Vendor</h3>
+      <div class="modal-close" onclick="closeModal('addVendorModal')"><i class="fas fa-times"></i></div>
+    </div>
+    <div class="modal-body">
+      <div class="fgrp"><label>Vendor / Company Name</label><input class="finput" id="vendorName" placeholder="e.g. Fashion Export Ltd"></div>
+      <div class="fgrp"><label>Contact Person</label><input class="finput" id="vendorContact" placeholder="Name"></div>
+      <div class="fgrp"><label>Phone</label><input class="finput" type="tel" id="vendorPhone" placeholder="Phone"></div>
+      <button class="btn btn-success btn-lg" style="width:100%;margin-top:8px" onclick="addVendor()"><i class="fas fa-check"></i> Add Vendor</button>
+    </div>
+  </div>
+</div>
+
+<!-- Payment -->
+<div id="paymentModal" class="modal">
+  <div class="modal-box" style="max-width:400px">
+    <div class="modal-head">
+      <h3><i class="fas fa-credit-card"></i> Process Payment</h3>
+      <div class="modal-close" onclick="closeModal('paymentModal')"><i class="fas fa-times"></i></div>
+    </div>
+    <div class="modal-body" id="paymentContent"></div>
+  </div>
+</div>
+
+<!-- Bill QR -->
+<div id="billTrackQrModal" class="modal">
+  <div class="modal-box" style="max-width:360px">
+    <div class="modal-head">
+      <h3><i class="fas fa-qrcode"></i> Bill Tracking QR</h3>
+      <div class="modal-close" onclick="closeModal('billTrackQrModal')"><i class="fas fa-times"></i></div>
+    </div>
+    <div class="modal-body" style="text-align:center">
+      <div id="billTrackQrCode" style="display:flex;justify-content:center;padding:8px 0"></div>
+      <div id="billTrackQrText" style="font-family:var(--mono);font-size:12px;color:var(--muted);word-break:break-all"></div>
+      <button class="btn btn-outline" style="width:100%;margin-top:12px" onclick="closeModal('billTrackQrModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Scan Product QR -->
+<div id="scanQrModal" class="modal">
+  <div class="modal-box" style="max-width:520px">
+    <div class="modal-head">
+      <h3><i class="fas fa-camera"></i> Scan Product QR</h3>
+      <div class="modal-close" onclick="closeQrScanModal()"><i class="fas fa-times"></i></div>
+    </div>
+    <div class="modal-body">
+      <div style="border:1px solid var(--border-2);border-radius:12px;overflow:hidden;background:#000;margin-bottom:10px">
+        <video id="qrScannerVideo" autoplay playsinline muted style="width:100%;max-height:300px;display:block"></video>
+      </div>
+      <div id="qrScannerStatus" style="font-size:12px;color:var(--muted);margin-bottom:10px">Point the camera at a product QR code.</div>
+      <div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:10px">
+        <input class="finput" id="qrManualInput" placeholder='Manual QR text (JSON or SKU like "PRD00001")'>
+        <button class="btn btn-outline" onclick="scanQrManualInput()"><i class="fas fa-keyboard"></i> Use Text</button>
+      </div>
+      <button class="btn btn-outline" style="width:100%" onclick="closeQrScanModal()">Close Scanner</button>
+    </div>
+  </div>
+</div>
+
+<!-- QR Code -->
+<div id="qrModal" class="modal">
+  <div class="modal-box" style="max-width:340px">
+    <div class="modal-head">
+      <h3><i class="fas fa-qrcode"></i> Product Label</h3>
+      <div class="modal-close" onclick="closeModal('qrModal')"><i class="fas fa-times"></i></div>
+    </div>
+    <div class="modal-body">
+      <div class="qr-label-card" id="qrLabelCard">
+        <div class="qr-label-store">Elite Fashion</div>
+        <div class="qr-label-tag">Mumbai · GST: 27AABCU9603R1ZM</div>
+        <div class="qr-code-wrap" id="qrCodeWrap"></div>
+        <div class="qr-label-sep"></div>
+        <div class="qr-label-name" id="qrProdName">—</div>
+        <div class="qr-label-price" id="qrProdPrice">₹—</div>
+        <div class="qr-label-meta">
+          <div class="qr-label-chip" id="qrProdSku">—</div>
+          <div class="qr-label-chip" id="qrProdSize">—</div>
+          <div class="qr-label-chip" id="qrProdCat">—</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-top:18px" onclick="printLabel()">
+        <i class="fas fa-print"></i> Print Label
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div id="toastWrap" class="toast-container"></div>
+
+
+<!-- ═══════════ JAVASCRIPT ═══════════ -->
+<script src="frontend/js/app.js"></script>
+</body>
+</html>
+
+
+
